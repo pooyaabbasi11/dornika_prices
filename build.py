@@ -49,6 +49,7 @@ js=js.replace('alt="" width="640" height="480"></a>`','alt="${x.n}" width="640" 
 ver=lambda s:hashlib.md5(s.encode()).hexdigest()[:8]
 open('out/assets/app.js','w',encoding='utf8').write(js)
 css+='''
+.faq{padding-bottom:64px}.faq h3{margin:26px 0 0;font-size:18px}.faq p{margin-top:6px;color:#3d4468;line-height:2.05;max-width:60em}
 .art{max-width:820px;margin:auto}.art p,.art li{color:#3d4468;line-height:2.1}.art p{margin-top:14px}.art h2{margin-top:40px}.art td,.art th,.art th:last-child,.art td:last-child{text-align:center}.art .bc{margin:0}.art .hb{justify-content:flex-start}.art td:first-child{font-weight:700}
 .rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}.rl a{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--org);border-radius:var(--rd);padding:20px;font-weight:700}.rl a:hover{border-color:var(--blue)}.rl small{display:block;font-weight:400;color:var(--soft);margin-top:6px}
 '''
@@ -95,6 +96,7 @@ def page(url,pid,title,desc,main,crumbs=(),img=None,extra=()):
 PAGES=[]
 def add(url,*a,**k): page(url,*a,**k);PAGES.append(url)
 exec(open('articles.py',encoding='utf8').read())
+exec(open('faq.py',encoding='utf8').read())
 n_all=sum(len(g['r']) for c in P['cats'].values() for g in c)
 add('/','home','آهن استیل درنیکا | قیمت روز میلگرد، تیرآهن، ورق، لوله و پروفیل','قیمت روز آهن‌آلات در آهن استیل درنیکا؛ میلگرد، تیرآهن، هاش، ورق، پروفیل، نبشی، ناودانی و لوله به تفکیک سایز و کارخانه، همراه با محاسبه وزن. تلفن ۰۲۱-۹۲۰۰۱۳۴۱',sect['home'])
 add('/prices/','prices','قیمت آهن امروز | قیمت روز انواع آهن‌آلات و مقاطع فولادی',f'قیمت آهن امروز برای {fa(format(n_all,","))} محصول در {fa(len(SLUG))} دسته؛ میلگرد، تیرآهن، ورق، لوله، پروفیل، نبشی و ناودانی به تفکیک کارخانه، با خروجی اکسل.',sect['prices'],[('قیمت روز محصولات','/prices/')])
@@ -109,7 +111,7 @@ for k,s in SLUG.items():
         if x not in fac and len(x)<45: fac.append(x)
     d=f'قیمت {n} امروز در آهن استیل درنیکا'+(f'؛ {fa(c)} محصول به تفکیک سایز و کارخانه، شامل {"، ".join(fac[:3])}.' if c and fac else '؛ استعلام قیمت روز و ثبت سفارش.')+(' محاسبه وزن، قیمت با ارزش افزوده و خروجی اکسل.' if c else ' '+SHORT.get(k,'').split('. ')[0].rstrip('.')+'.')
     im=re.search(rf"\['{k}','[^']+','(\w*)'",js).group(1)
-    add(f'/{s}/',k,f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا',d,sect['product'],[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im))
+    add(f'/{s}/',k,f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا',d,sect['product']+FQ(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im))
 # --- پیش‌ساخت محتوا با مرورگر ---
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(*a):pass
