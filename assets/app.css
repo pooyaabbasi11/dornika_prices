@@ -114,5 +114,6 @@ dialog{border:0;border-radius:22px;padding:30px 28px;width:min(460px,calc(100vw 
 .cb{position:fixed;z-index:15;inset:auto 0 0 0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--go);color:#151c66;font-weight:700;box-shadow:0 -8px 24px rgba(21,28,102,.2)}.cb b{font-size:19px}footer{padding-bottom:92px}}
 @media(min-width:701px){.mc .ch{display:none}}
 
+.faq{padding-bottom:64px}.faq h3{margin:26px 0 0;font-size:18px}.faq p{margin-top:6px;color:#3d4468;line-height:2.05;max-width:60em}
 .art{max-width:820px;margin:auto}.art p,.art li{color:#3d4468;line-height:2.1}.art p{margin-top:14px}.art h2{margin-top:40px}.art td,.art th,.art th:last-child,.art td:last-child{text-align:center}.art .bc{margin:0}.art .hb{justify-content:flex-start}.art td:first-child{font-weight:700}
 .rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}.rl a{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--org);border-radius:var(--rd);padding:20px;font-weight:700}.rl a:hover{border-color:var(--blue)}.rl small{display:block;font-weight:400;color:var(--soft);margin-top:6px}
