@@ -38,6 +38,8 @@ js=rep(js,"save();fields()}});\nfields();","save();if(PG==='weight')fields()}});
 js=rep(js,"PRODUCTS[k].l=cl(d.cats[k]).map(g=>({u:'',v:'',d:'',...g}))};","PRODUCTS[k].l=cl(d.cats[k]).map(g=>fresh({u:'',v:'',d:'',...g}))};")
 js=rep(js,"const setP=","/* قیمتی که بیش از ۴۵ روز به‌روز نشده باشد، نمایش داده نمی‌شود و استعلامی است */\nconst MO=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],jd=(y,m,q)=>y*365.2422+(m<7?(m-1)*31:186+(m-7)*30)+q,NOW=(()=>{try{const o={};new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tehran'}).formatToParts(new Date()).forEach(p=>o[p.type]=parseInt(p.value));return jd(o.year,o.month,o.day)||0}catch(e){return 0}})();\nconst fresh=g=>{const l=[...en(g.d).matchAll(/([0-9]+)([^0-9:؛]+)([0-9]{4})/g)].map(m=>MO.indexOf(m[2])<0?NOW:jd(+m[3],MO.indexOf(m[2])+1,+m[1]));return NOW&&l.length&&NOW-Math.max(...l)>45?{...g,d:'',r:g.r.map(r=>[r[0],r[1],0])}:g};\nconst setP=")
 js=rep(js,"$('aboutsl').innerHTML=","if(PG==='about')$('aboutsl').innerHTML=")
+js=rep(js,"const s=$('shot').classList.toggle('still');","const s=$('shot').classList.toggle('still'),hv=$('hv');s?hv.pause():hv.play();")
+js=rep(js,"const N='#1d256e',O='#f07800'","const N='#e3e9f1',O='#4aaeff'")
 a=js.index('function go(){');js=js[:a]+'''/* همه دامنه‌های جانبی به نشانی اصلی منتقل می‌شوند */
 if(/(^www\\.ahandornika\\.com|ahandornika\\.ir)$/.test(location.hostname))location.replace('https://ahandornika.com'+location.pathname+location.search+location.hash);
 /* هر محصول صفحه و نشانی مستقل دارد؛ نشانی‌های قدیمی دارای # به صفحه جدید منتقل می‌شوند */
@@ -63,6 +65,7 @@ css+='''
 '''
 css=re.sub(r',url\("https://cdn[^)]*\) format\("woff2"\)','',css);assert 'cdn.' not in css
 os.makedirs('out/fonts');shutil.copy('src/fonts/Vazirmatn.woff2','out/fonts/')
+css+=open('theme.css',encoding='utf8').read()+open('dark.css',encoding='utf8').read()
 open('out/assets/app.css','w',encoding='utf8').write(css)
 P=json.load(open('src/prices.json',encoding='utf8'));json.dump(P,open('out/prices.json','w',encoding='utf8'),ensure_ascii=False)
 JV,CV=ver(js),ver(css)
@@ -89,7 +92,7 @@ def page(url,pid,title,desc,main,crumbs=(),img=None,extra=()):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{HOST}{url}">
-<meta name="theme-color" content="#1d256e">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="آهن استیل درنیکا">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{HOST}{url}"><meta property="og:image" content="{im}">
 <link rel="icon" href="/favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="/logo.png">
@@ -108,6 +111,12 @@ PAGES=[]
 def add(url,*a,**k): page(url,*a,**k);PAGES.append(url)
 exec(open('articles.py',encoding='utf8').read())
 exec(open('faq.py',encoding='utf8').read())
+lw=re.findall(r'<footer>.*?<img src="([^"]+)"',body,re.S)[0]
+h=sect['home'];i=h.index('<div class="logo"><img src="');j=h.index('"',i+28);h=h[:i+28]+lw+h[j:]
+i=h.index('<div class="wide">');j=h.index('</div>',i);h=h[:i]+'<div class="wide"><video id="hv" autoplay muted loop playsinline preload="metadata" poster="/img/hero-film.jpg" aria-label="مقاطع فولادی"><source src="/img/hero-film-m.mp4" type="video/mp4" media="(max-width:700px)"><source src="/img/hero-film.mp4" type="video/mp4"></video>'+h[j:]
+sect['home']=h
+if os.path.exists('film/hero-film.mp4'):
+    for f in('hero-film.mp4','hero-film-m.mp4','hero-film.jpg'): shutil.copy('film/'+f,'out/img/'+f)
 n_all=sum(len(g['r']) for c in P['cats'].values() for g in c)
 add('/','home','آهن استیل درنیکا | قیمت روز میلگرد، تیرآهن، ورق، لوله و پروفیل','قیمت روز آهن‌آلات در آهن استیل درنیکا؛ میلگرد، تیرآهن، هاش، ورق، پروفیل، نبشی، ناودانی و لوله به تفکیک سایز و کارخانه، همراه با محاسبه وزن. تلفن ۰۲۱-۹۲۰۰۱۳۴۱',sect['home'])
 add('/prices/','prices','قیمت آهن امروز | قیمت روز انواع آهن‌آلات و مقاطع فولادی',f'قیمت آهن امروز برای {fa(format(n_all,","))} محصول در {fa(len(SLUG))} دسته؛ میلگرد، تیرآهن، ورق، لوله، پروفیل، نبشی و ناودانی به تفکیک کارخانه، با خروجی اکسل.',sect['prices'],[('قیمت روز محصولات','/prices/')])

@@ -1,0 +1,31 @@
+
+/* ================= تم ویدیو: زغالی تیره، نقره‌ای فولاد، آبی نور ================= */
+:root{color-scheme:dark;--navy:#e9edf3;--blue:#5cb3ff;--org:#5cb3ff;--soft:#98a2b0;--line:#272e38;--ch:#0a0d12;--bg:#0f1319;--p:#171c24;--p2:#1e242e;--bb:linear-gradient(180deg,#2280ee,#0f58bd);--gb:#1267d2;--go:#1267d2;--st:linear-gradient(160deg,#f4f6f9 10%,#c3ccd7 100%)}
+body{--g:var(--p);background:var(--bg)}
+/* سربرگ روشن می‌ماند تا لوگو با رنگ اصلی دیده شود */
+header,.home header{color-scheme:light;--navy:#1b1e24;--blue:#0f58bd;--soft:#5f6571;--line:#dfe3e8;--g:#f1f3f6;color:var(--navy);box-shadow:none}header .ml a{background:#e9eef5}
+.pc header,.home .pc header{color-scheme:dark;--navy:#e9edf3;--blue:#5cb3ff;--soft:#98a2b0;color:var(--navy);background:var(--p2)!important;border-bottom:1px solid var(--line)}
+.bt,.b2,.b3{background:var(--bb);box-shadow:0 0 26px rgba(48,146,255,.30),inset 0 1px 0 rgba(255,255,255,.22)}.bt:hover{background:linear-gradient(180deg,#3a94ff,#1467d6);box-shadow:0 0 34px rgba(48,146,255,.5),inset 0 1px 0 rgba(255,255,255,.22)}.ht .b2:hover{color:#15171b}
+/* خط نور زیر عنوان‌ها */
+.ct2::after,.ab2 h2::after,.ab2 h1::after{content:"";display:block;width:120px;height:2px;margin:14px 0 0;border-radius:2px;background:linear-gradient(270deg,#dff3ff,#4aaeff 45%,rgba(74,174,255,0));box-shadow:0 0 14px rgba(74,174,255,.75)}
+/* محصولات */
+.tl a{padding:0 18px 0 0;overflow:hidden;background:linear-gradient(90deg,#e3e8ee 0,#cfd7e0 53.8%,var(--p) 54%);color:#eef2f7}.tl img{width:54%;align-self:stretch;padding:12px 8px;filter:contrast(1.12) brightness(1.05)}.tl a:hover{color:#fff;box-shadow:0 0 0 1px #4aaeff,0 0 30px rgba(48,146,255,.35)}
+.ab2 p,.art p,.art li,.faq p,.ds p{color:#b7c0cc}
+.stp{background:linear-gradient(180deg,#0a0d12,#11161d)}.stp li{border-top:1px solid #3a4552!important;position:relative}.stp li::before{content:"";position:absolute;top:-1px;inset-inline-start:0;width:56px;height:2px;background:#4aaeff;box-shadow:0 0 12px rgba(74,174,255,.8)}
+/* صفحه‌ها */
+.pg{background:var(--bg)}.gz{background:linear-gradient(200deg,#1b222c,#0c1015 70%)}.bc span:last-child{color:var(--navy)}
+.hc{background:var(--p)}.hc>img,.ph img{mix-blend-mode:normal;filter:brightness(.95) contrast(1.05);background:#fff;border-radius:4px;padding:6px}.qk a{background:var(--p2);color:#d7dee7}.qk a:hover,.qk a[aria-current]{background:#1267d2;color:#fff}
+.pc{background:var(--p);border-color:var(--line)}.pc th{border-color:#39434f;color:#c9d2dd;background:var(--p)}.pc tbody tr:nth-child(even){background:#1b212a}tbody tr:hover,.pc tbody tr:hover{background:#22303f!important}th{border-color:#39434f}.pc .pz{color:#fff}
+.xb,.or{border-color:#3b4654!important}.or{background:none!important}.or:hover{background:#1267d2!important;border-color:#1267d2!important}.xb:hover{border-color:#5cb3ff!important}
+.ch{color:#98a2b0}.ch.u{color:#6fe0a8;background:#12352a}.ch.d{color:#ff9d94;background:#3f1c1c}
+.fl{background:var(--p)}.fl>*{background:var(--p2)}.sw input{background:#4a5563}.sw input:checked{background:#2280ee}
+input,select{border-color:#4a5563;color:#eef2f7}select option{background:#1e242e;color:#eef2f7}
+.cd,.res{background:linear-gradient(160deg,#222b37,#11161d);border:1px solid #2c3541}.res b{color:#fff}.res dt,.res dd{border-color:#313b48}
+.tabs2 button{background:var(--p);color:#d7dee7;border-color:var(--line)}.tabs2 button[aria-pressed=true]{background:#1267d2;border-color:#1267d2}
+.gl .cp a{background:var(--p);border-color:var(--line);color:#d7dee7}.gl .cp a:hover{background:#1267d2;color:#fff}
+.rl a{background:var(--p);border-top-color:#2f8ff2;color:#e9edf3}.rl a:hover{background:var(--p2)}
+.emp{border-color:#3b4654}.tr img,.tr video{background:var(--p)}.ar button{border-color:#3b4654}.ar button:hover{background:#1267d2;border-color:#1267d2}
+dialog{background:#181e27;border:1px solid #2c3541;box-shadow:0 30px 80px rgba(0,0,0,.6)}dialog::backdrop{background:rgba(4,6,10,.7)}#oda button{background:var(--p2);color:#e9edf3}#sr a:hover{background:#22303f}
+footer{border-top:1px solid #1d242e}.fb{background:var(--bb)!important;box-shadow:0 0 40px rgba(48,146,255,.25)}.fc a:hover{color:#5cb3ff}
+.cb{background:var(--bb);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+.cd a,#oda a{background:var(--bb)!important;color:#fff}
