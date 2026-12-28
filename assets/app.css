@@ -1,6 +1,6 @@
 
 /* فونت: اول از پوشه fonts کنار همین فایل، بعد از jsdelivr. اگر هیچ‌کدام نبود Tahoma نمایش داده می‌شود. */
-@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:local("Vazirmatn"),url("/fonts/Vazirmatn.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2")}
+@font-face{font-family:Vazirmatn;font-weight:100 900;font-display:swap;src:local("Vazirmatn"),url("/fonts/Vazirmatn.woff2") format("woff2")}
 :root{color-scheme:light;--navy:#1d256e;--blue:#20409a;--org:#f7941d;--soft:#5a5f7a;--line:#e2e4ec}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--navy);font:17px/1.9 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:hidden}
