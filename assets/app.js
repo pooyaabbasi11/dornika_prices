@@ -120,7 +120,7 @@ document.addEventListener('click',e=>{if(!$('mega').hidden&&(e.target.closest('#
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mega(false)});
 $('tt').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('h2').src=IMG.z_coils2;$('h3').src=IMG.z_pipes;
-$('still').onclick=()=>{const s=$('shot').classList.toggle('still');$('still').textContent=s?'▶':'❚❚';$('still').setAttribute('aria-label',s?'ادامه حرکت تصاویر':'توقف حرکت تصاویر')};
+$('still').onclick=()=>{const s=$('shot').classList.toggle('still'),hv=$('hv');s?hv.pause():hv.play();$('still').textContent=s?'▶':'❚❚';$('still').setAttribute('aria-label',s?'ادامه حرکت تصاویر':'توقف حرکت تصاویر')};
 const slides=(l,name)=>l.length?`<div class="sl"><div class="tr${l.length>1?'':' one'}" tabindex="0" aria-label="عکس‌های ${name}">${l.map(i=>i==='clip'?`<video src="${IMG.clip}" autoplay muted loop playsinline preload="none"></video>`:`<img src="${IMG['z_'+i]}" alt="${name} آهن استیل درنیکا" loading="lazy">`).join('')}</div>${l.length>1?'<div class="ar"><button type="button" data-d="-1" aria-label="عکس قبلی">→</button><button type="button" data-d="1" aria-label="عکس بعدی">←</button></div>':''}</div>`:'';
 function slide(box,d){const t=box.querySelector('.tr'),a=[...t.children],m=t.getBoundingClientRect(),c=m.left+m.width/2;
  let b=0,q=1e9;a.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-c);if(x<q){q=x;b=i}});
@@ -273,7 +273,7 @@ function draw(k0,v){let k=K[k0].dr||k0;
   return a.map((p,i)=>{const q=a[(i+1)%a.length],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,n=[(q[1]-p[1])/l,(p[0]-q[0])/l];return{p,q,n,z:(p[0]+q[0]-p[1]-q[1])/2}}).filter(e=>e.n[0]*dx+e.n[1]*dy>.01).sort((a,b)=>a.z-b.z)
    .map(e=>{const c=lum(...e.n);return`<path d="${P([e.p,e.q,[e.q[0]+dx,e.q[1]+dy],[e.p[0]+dx,e.p[1]+dy]])}" fill="${c}" stroke="${c}" stroke-width=".8"/>`}).join('')}
  const face=(d,x='')=>`<path d="${d}" fill="url(#gf)" stroke="#39435f" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd" ${x}/>`;
- const N='#1d256e',O='#f07800',line=(x1,y1,x2,y2,m=1)=>`<path d="M${f(x1,y1)}L${f(x2,y2)}" stroke="${O}" stroke-width="2.2" fill="none"${m?' marker-start="url(#ar)" marker-end="url(#ar)"':''}/>`,
+ const N='#e3e9f1',O='#4aaeff',line=(x1,y1,x2,y2,m=1)=>`<path d="M${f(x1,y1)}L${f(x2,y2)}" stroke="${O}" stroke-width="2.2" fill="none"${m?' marker-start="url(#ar)" marker-end="url(#ar)"':''}/>`,
   ex=(x1,y1,x2,y2)=>`<path d="M${f(x1,y1)}L${f(x2,y2)}" stroke="#9aa3c0" stroke-width="1.1"/>`;
  const mm=n=>n>0?nf(n,1):'—';
  const tx=(x,y,s,n,val,an='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" direction="rtl" fill="${N}" font-size="20">${n} <tspan fill="${O}" font-weight="700" font-family="Arial,sans-serif">(${s})</tspan></text><text x="${x.toFixed(1)}" y="${(y+27).toFixed(1)}" text-anchor="${an}" direction="ltr" fill="${N}" font-size="25" font-weight="800">${val}</text>`;

@@ -117,3 +117,71 @@ dialog{border:0;border-radius:22px;padding:30px 28px;width:min(460px,calc(100vw 
 .faq{padding-bottom:64px}.faq h3{margin:26px 0 0;font-size:18px}.faq p{margin-top:6px;color:#3d4468;line-height:2.05;max-width:60em}
 .art{max-width:820px;margin:auto}.art p,.art li{color:#3d4468;line-height:2.1}.art p{margin-top:14px}.art h2{margin-top:40px}.art td,.art th,.art th:last-child,.art td:last-child{text-align:center}.art .bc{margin:0}.art .hb{justify-content:flex-start}.art td:first-child{font-weight:700}
 .rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}.rl a{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--org);border-radius:var(--rd);padding:20px;font-weight:700}.rl a:hover{border-color:var(--blue)}.rl small{display:block;font-weight:400;color:var(--soft);margin-top:6px}
+
+/* ================= سبک خنثی و صنعتی: سفید و زغالی، آبی فقط برای تأکید، نارنجی فقط در لوگو ================= */
+:root{--navy:#1b1e24;--blue:#0f4c9c;--org:#0f4c9c;--soft:#5f6571;--line:#e1e3e7;--gb:#0f4c9c;--go:#0f4c9c;--ch:#15171b}
+body{--g:#f4f5f6;--rd:4px}h1,h2{font-weight:600}
+header::before{display:none!important}header,.home header{box-shadow:0 1px 0 var(--line)}
+nav a,.mo{font-weight:500}nav a:hover,nav a[aria-current],.mo:hover,.mo[aria-current],.mo[aria-expanded=true]{border-color:var(--blue);color:var(--blue)}.hp1 b{color:var(--navy);font-weight:600}
+.ib,.mb{background:none!important;color:var(--navy)}.ib:hover{color:var(--blue)}#mg b,.gl h2{border-color:var(--blue)}
+.bt,.b2,.b3{border-radius:4px;background:var(--blue);color:#fff;font-weight:600;box-shadow:none}.bt:hover{filter:none;background:#0a3a7a}
+/* ویدیو */
+.hero{display:block;position:relative;min-height:min(80vh,680px);background:#15171b;overflow:hidden}
+.hero .shot{position:absolute;inset:0;height:100%;min-height:0}.hero .shot::before,.hero .shot::after{display:none}.hero .shot .wide{clip-path:none;background:#15171b}
+.hero .shot .wide img{display:none}.hero .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .shot .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,15,18,.42),rgba(13,15,18,.30) 45%,rgba(13,15,18,.62))}
+.ht{position:relative;z-index:1;min-height:min(80vh,680px);color:#fff;padding-block:60px;pointer-events:none}.ht a{pointer-events:auto}.ht .logo img{width:min(300px,56vw);filter:none}.logo::after{display:none}
+.ht h1{margin-top:38px;font-size:clamp(30px,4.6vw,58px);font-weight:500;line-height:1.35;text-wrap:balance}.ht p{color:#d9dce1;font-size:18px}.ht .b2{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}.ht .b2:hover{background:#fff;color:var(--navy)}
+#still{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);bottom:20px}
+/* محصولات */
+.sec{padding-block:clamp(56px,7vw,96px)}.ct2{text-align:start}
+.tl{gap:14px}.tl a{border:0;border-radius:4px;background:var(--g);font-weight:500;padding-block:16px}.tl a:hover{transform:none;box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.ab2{padding-top:0}.ab2 em{color:inherit}.ab2 img{border-radius:4px;box-shadow:none;height:380px}
+.stp{background:var(--g);padding-block:64px 72px}.stp ol{gap:0 34px}.stp li{background:none;border:0;border-top:1px solid #b9bec6!important;border-radius:0;text-align:start;padding:20px 0 0}.stp b{font-weight:600;color:var(--navy)}
+/* پایین صفحه */
+footer{background:var(--ch)!important;color:#d5d8dd}.fb{background:var(--blue)!important;color:#fff!important;border-radius:4px;box-shadow:none}.fb *{color:#fff!important;font-weight:500}footer h3{color:#fff!important;font-weight:600}#tt{background:none!important;border:1px solid #4a4f58!important;border-radius:4px!important}
+/* صفحه محصول */
+.gz,.pg{background:var(--g)}.pg{background:#fff}.hc{border-radius:4px;box-shadow:none}.qk a{border-radius:4px;background:var(--g);font-weight:500}.qk a:hover,.qk a[aria-current]{background:var(--ch);color:#fff}
+.pc{border-radius:4px;border-color:var(--line);box-shadow:none}.pc header{background:#fff!important;border-bottom:1px solid var(--line)}.pc header h2{font-weight:600}
+.xb{background:none!important;color:var(--blue)!important;box-shadow:none!important;border:1px solid #c3c8d0!important;border-radius:4px!important}.or{border-color:#c3c8d0!important;border-radius:4px!important;color:var(--blue)!important;background:#fff}.or:hover{background:var(--blue)!important;color:#fff!important}
+.pc tbody tr:nth-child(even){background:#fafbfb}tbody tr:hover{background:#f0f3f7!important}th{border-color:var(--navy)}
+.cd{background:var(--ch);border-radius:4px}.cd p{color:#c9cdd4}.cd a{border-radius:4px;background:var(--blue);color:#fff;font-weight:600}.fl{border-radius:4px;background:var(--g)}.fl>*{border-radius:4px}.fl a{font-weight:600}
+.res{background:var(--ch);border-radius:4px;box-shadow:none}.res b{color:#fff}.res span{color:#c9cdd4}.tabs2 button,input,select{border-radius:4px}
+.rl a{border-radius:4px;border:0;border-top:2px solid var(--blue);background:var(--g);font-weight:600}dialog{border-radius:6px}#oda a{background:var(--blue);color:#fff;border-radius:4px}#oda button{background:var(--g);border-radius:4px}
+.tr img,.tr video{border-radius:4px;filter:none;box-shadow:none}.ar button{background:none;color:var(--navy);border:1px solid #c3c8d0;box-shadow:none}.ar button:hover{background:var(--navy);color:#fff}
+@media(max-width:700px){.cb{background:var(--blue);color:#fff;font-weight:500}.ib,.mb{width:44px;height:44px}.hero,.ht{min-height:min(82svh,620px)}.ht{padding:40px 22px 90px}.ht p{font-size:16px}.hero .shot{height:100%}.hero .shot .wide{clip-path:none}.ab2 img{height:240px;box-shadow:none}.stp ol{grid-template-columns:minmax(0,1fr);gap:22px}.stp li:last-child{grid-column:auto}.stp li{padding-top:16px}}
+.hero .shot{z-index:0}.ht{z-index:2}#still{z-index:3}.hero .shot .wide::after{z-index:1}
+.ht .logo img{margin-inline:auto}
+.hero .shot .wide::after{background:linear-gradient(rgba(10,12,16,.30),rgba(10,12,16,.12) 40%,rgba(10,12,16,.50))}.ht h1,.ht p{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+@media(max-width:700px){.hero .shot video{object-position:79% 50%}}
+@media(max-width:700px){.hero .shot video{object-position:50% 50%}}
+
+/* ================= تم ویدیو: زغالی تیره، نقره‌ای فولاد، آبی نور ================= */
+:root{color-scheme:dark;--navy:#e9edf3;--blue:#5cb3ff;--org:#5cb3ff;--soft:#98a2b0;--line:#272e38;--ch:#0a0d12;--bg:#0f1319;--p:#171c24;--p2:#1e242e;--bb:linear-gradient(180deg,#2280ee,#0f58bd);--gb:#1267d2;--go:#1267d2;--st:linear-gradient(160deg,#f4f6f9 10%,#c3ccd7 100%)}
+body{--g:var(--p);background:var(--bg)}
+/* سربرگ روشن می‌ماند تا لوگو با رنگ اصلی دیده شود */
+header,.home header{color-scheme:light;--navy:#1b1e24;--blue:#0f58bd;--soft:#5f6571;--line:#dfe3e8;--g:#f1f3f6;color:var(--navy);box-shadow:none}header .ml a{background:#e9eef5}
+.pc header,.home .pc header{color-scheme:dark;--navy:#e9edf3;--blue:#5cb3ff;--soft:#98a2b0;color:var(--navy);background:var(--p2)!important;border-bottom:1px solid var(--line)}
+.bt,.b2,.b3{background:var(--bb);box-shadow:0 0 26px rgba(48,146,255,.30),inset 0 1px 0 rgba(255,255,255,.22)}.bt:hover{background:linear-gradient(180deg,#3a94ff,#1467d6);box-shadow:0 0 34px rgba(48,146,255,.5),inset 0 1px 0 rgba(255,255,255,.22)}.ht .b2:hover{color:#15171b}
+/* خط نور زیر عنوان‌ها */
+.ct2::after,.ab2 h2::after,.ab2 h1::after{content:"";display:block;width:120px;height:2px;margin:14px 0 0;border-radius:2px;background:linear-gradient(270deg,#dff3ff,#4aaeff 45%,rgba(74,174,255,0));box-shadow:0 0 14px rgba(74,174,255,.75)}
+/* محصولات */
+.tl a{padding:0 18px 0 0;overflow:hidden;background:linear-gradient(90deg,#e3e8ee 0,#cfd7e0 53.8%,var(--p) 54%);color:#eef2f7}.tl img{width:54%;align-self:stretch;padding:12px 8px;filter:contrast(1.12) brightness(1.05)}.tl a:hover{color:#fff;box-shadow:0 0 0 1px #4aaeff,0 0 30px rgba(48,146,255,.35)}
+.ab2 p,.art p,.art li,.faq p,.ds p{color:#b7c0cc}
+.stp{background:linear-gradient(180deg,#0a0d12,#11161d)}.stp li{border-top:1px solid #3a4552!important;position:relative}.stp li::before{content:"";position:absolute;top:-1px;inset-inline-start:0;width:56px;height:2px;background:#4aaeff;box-shadow:0 0 12px rgba(74,174,255,.8)}
+/* صفحه‌ها */
+.pg{background:var(--bg)}.gz{background:linear-gradient(200deg,#1b222c,#0c1015 70%)}.bc span:last-child{color:var(--navy)}
+.hc{background:var(--p)}.hc>img,.ph img{mix-blend-mode:normal;filter:brightness(.95) contrast(1.05);background:#fff;border-radius:4px;padding:6px}.qk a{background:var(--p2);color:#d7dee7}.qk a:hover,.qk a[aria-current]{background:#1267d2;color:#fff}
+.pc{background:var(--p);border-color:var(--line)}.pc th{border-color:#39434f;color:#c9d2dd;background:var(--p)}.pc tbody tr:nth-child(even){background:#1b212a}tbody tr:hover,.pc tbody tr:hover{background:#22303f!important}th{border-color:#39434f}.pc .pz{color:#fff}
+.xb,.or{border-color:#3b4654!important}.or{background:none!important}.or:hover{background:#1267d2!important;border-color:#1267d2!important}.xb:hover{border-color:#5cb3ff!important}
+.ch{color:#98a2b0}.ch.u{color:#6fe0a8;background:#12352a}.ch.d{color:#ff9d94;background:#3f1c1c}
+.fl{background:var(--p)}.fl>*{background:var(--p2)}.sw input{background:#4a5563}.sw input:checked{background:#2280ee}
+input,select{border-color:#4a5563;color:#eef2f7}select option{background:#1e242e;color:#eef2f7}
+.cd,.res{background:linear-gradient(160deg,#222b37,#11161d);border:1px solid #2c3541}.res b{color:#fff}.res dt,.res dd{border-color:#313b48}
+.tabs2 button{background:var(--p);color:#d7dee7;border-color:var(--line)}.tabs2 button[aria-pressed=true]{background:#1267d2;border-color:#1267d2}
+.gl .cp a{background:var(--p);border-color:var(--line);color:#d7dee7}.gl .cp a:hover{background:#1267d2;color:#fff}
+.rl a{background:var(--p);border-top-color:#2f8ff2;color:#e9edf3}.rl a:hover{background:var(--p2)}
+.emp{border-color:#3b4654}.tr img,.tr video{background:var(--p)}.ar button{border-color:#3b4654}.ar button:hover{background:#1267d2;border-color:#1267d2}
+dialog{background:#181e27;border:1px solid #2c3541;box-shadow:0 30px 80px rgba(0,0,0,.6)}dialog::backdrop{background:rgba(4,6,10,.7)}#oda button{background:var(--p2);color:#e9edf3}#sr a:hover{background:#22303f}
+footer{border-top:1px solid #1d242e}.fb{background:var(--bb)!important;box-shadow:0 0 40px rgba(48,146,255,.25)}.fc a:hover{color:#5cb3ff}
+.cb{background:var(--bb);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+.cd a,#oda a{background:var(--bb)!important;color:#fff}
