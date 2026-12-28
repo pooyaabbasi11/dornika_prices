@@ -32,7 +32,9 @@ js=rep(js,"const $=i=>document.getElementById(i),","const $=i=>document.getEleme
 js=rep(js,"hours:''","hours:'شنبه تا چهارشنبه ۹ الی ۱۷، پنجشنبه ۹ الی ۱۳',map:'https://maps.google.com/maps?cid=2924923186450942977'")
 js=rep(js,"['نشانی',esc(INFO.address)]","['نشانی',esc(INFO.address)+(INFO.map?`<br><a class=\"lk\" style=\"font-size:17px\" href=\"${INFO.map}\" target=\"_blank\" rel=\"noopener\">مشاهده موقعیت و مسیریابی</a>`:'')]")
 js=rep(js,"save();fields()}});\nfields();","save();if(PG==='weight')fields()}});\nif(PG==='weight')fields();")
-a=js.index('function go(){');js=js[:a]+'''/* هر محصول صفحه و نشانی مستقل دارد؛ نشانی‌های قدیمی دارای # به صفحه جدید منتقل می‌شوند */
+a=js.index('function go(){');js=js[:a]+'''/* همه دامنه‌های جانبی به نشانی اصلی منتقل می‌شوند */
+if(/(^www\\.ahandornika\\.com|ahandornika\\.ir)$/.test(location.hostname))location.replace('https://ahandornika.com'+location.pathname+location.search+location.hash);
+/* هر محصول صفحه و نشانی مستقل دارد؛ نشانی‌های قدیمی دارای # به صفحه جدید منتقل می‌شوند */
 {const h={sheet:'black',products:'prices'}[location.hash.slice(1)]||location.hash.slice(1);if(PG==='home'&&h!=='home'&&U[h])location.replace(U[h])}
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===U[PG]&&a.setAttribute('aria-current','page'));
 $('mo').toggleAttribute('aria-current',!!PRODUCTS[PG]||PG==='prices');
