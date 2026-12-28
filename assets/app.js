@@ -339,6 +339,8 @@ $('fields').oninput=e=>{if(e.target.id==='c_std'){const k=K[S.k],s=k.std[e.targe
 document.addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a){S.k=a.dataset.c;save();if(PG==='weight')fields()}});
 if(PG==='weight')fields();
 /* ---- صفحه‌ها ---- */
+/* همه دامنه‌های جانبی به نشانی اصلی منتقل می‌شوند */
+if(/(^www\.ahandornika\.com|ahandornika\.ir)$/.test(location.hostname))location.replace('https://ahandornika.com'+location.pathname+location.search+location.hash);
 /* هر محصول صفحه و نشانی مستقل دارد؛ نشانی‌های قدیمی دارای # به صفحه جدید منتقل می‌شوند */
 {const h={sheet:'black',products:'prices'}[location.hash.slice(1)]||location.hash.slice(1);if(PG==='home'&&h!=='home'&&U[h])location.replace(U[h])}
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===U[PG]&&a.setAttribute('aria-current','page'));
