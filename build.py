@@ -13,7 +13,10 @@ URL={'home':'/','prices':'/prices/','weight':'/weight/','about':'/about/','conta
 ext={'image/jpeg':'jpg','image/png':'png','image/svg+xml':'svg','video/mp4':'mp4','image/webp':'webp'}
 def save(uri,name=None):
     mt,b=re.match(r'data:([^;]+);base64,(.*)',uri,re.S).groups();raw=base64.b64decode(b)
-    name=(name or 'g-'+hashlib.md5(raw).hexdigest()[:8])+'.'+ext[mt];open('out/img/'+name,'wb').write(raw);return '/img/'+name
+    name=(name or 'g-'+hashlib.md5(raw).hexdigest()[:8])+'.'+ext[mt];open('out/img/'+name,'wb').write(raw)
+    if mt!='image/jpeg': return '/img/'+name
+    from PIL import Image;import io
+    w=name[:-3]+'webp';Image.open(io.BytesIO(raw)).convert('RGB').save('out/img/'+w,quality=78,method=6);return '/img/'+(w if os.path.getsize('out/img/'+w)<len(raw) else name)
 m=re.search(r'const IMG=(\{.*?\})(?=[;\n])',t);IMG=json.loads(m.group(1))
 IMG={k:save(v,k.replace('_','-')) for k,v in IMG.items()}
 t=t[:m.start()]+'const IMG='+json.dumps(IMG)+t[m.end():]
@@ -32,6 +35,9 @@ js=rep(js,"const $=i=>document.getElementById(i),","const $=i=>document.getEleme
 js=rep(js,"hours:''","hours:'شنبه تا چهارشنبه ۹ الی ۱۷، پنجشنبه ۹ الی ۱۳',map:'https://maps.google.com/maps?cid=2924923186450942977'")
 js=rep(js,"['نشانی',esc(INFO.address)]","['نشانی',esc(INFO.address)+(INFO.map?`<br><a class=\"lk\" style=\"font-size:17px\" href=\"${INFO.map}\" target=\"_blank\" rel=\"noopener\">مشاهده موقعیت و مسیریابی</a>`:'')]")
 js=rep(js,"save();fields()}});\nfields();","save();if(PG==='weight')fields()}});\nif(PG==='weight')fields();")
+js=rep(js,"PRODUCTS[k].l=cl(d.cats[k]).map(g=>({u:'',v:'',d:'',...g}))};","PRODUCTS[k].l=cl(d.cats[k]).map(g=>fresh({u:'',v:'',d:'',...g}))};")
+js=rep(js,"const setP=","/* قیمتی که بیش از ۴۵ روز به‌روز نشده باشد، نمایش داده نمی‌شود و استعلامی است */\nconst MO=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],jd=(y,m,q)=>y*365.2422+(m<7?(m-1)*31:186+(m-7)*30)+q,NOW=(()=>{try{const o={};new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'Asia/Tehran'}).formatToParts(new Date()).forEach(p=>o[p.type]=parseInt(p.value));return jd(o.year,o.month,o.day)||0}catch(e){return 0}})();\nconst fresh=g=>{const l=[...en(g.d).matchAll(/([0-9]+)([^0-9:؛]+)([0-9]{4})/g)].map(m=>MO.indexOf(m[2])<0?NOW:jd(+m[3],MO.indexOf(m[2])+1,+m[1]));return NOW&&l.length&&NOW-Math.max(...l)>45?{...g,d:'',r:g.r.map(r=>[r[0],r[1],0])}:g};\nconst setP=")
+js=rep(js,"$('aboutsl').innerHTML=","if(PG==='about')$('aboutsl').innerHTML=")
 a=js.index('function go(){');js=js[:a]+'''/* همه دامنه‌های جانبی به نشانی اصلی منتقل می‌شوند */
 if(/(^www\\.ahandornika\\.com|ahandornika\\.ir)$/.test(location.hostname))location.replace('https://ahandornika.com'+location.pathname+location.search+location.hash);
 /* هر محصول صفحه و نشانی مستقل دارد؛ نشانی‌های قدیمی دارای # به صفحه جدید منتقل می‌شوند */
@@ -55,6 +61,8 @@ css+='''
 .art{max-width:820px;margin:auto}.art p,.art li{color:#3d4468;line-height:2.1}.art p{margin-top:14px}.art h2{margin-top:40px}.art td,.art th,.art th:last-child,.art td:last-child{text-align:center}.art .bc{margin:0}.art .hb{justify-content:flex-start}.art td:first-child{font-weight:700}
 .rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}.rl a{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--org);border-radius:var(--rd);padding:20px;font-weight:700}.rl a:hover{border-color:var(--blue)}.rl small{display:block;font-weight:400;color:var(--soft);margin-top:6px}
 '''
+css=re.sub(r',url\("https://cdn[^)]*\) format\("woff2"\)','',css);assert 'cdn.' not in css
+os.makedirs('out/fonts');shutil.copy('src/fonts/Vazirmatn.woff2','out/fonts/')
 open('out/assets/app.css','w',encoding='utf8').write(css)
 P=json.load(open('src/prices.json',encoding='utf8'));json.dump(P,open('out/prices.json','w',encoding='utf8'),ensure_ascii=False)
 JV,CV=ver(js),ver(css)
@@ -68,11 +76,11 @@ bottom=rep(bottom,'کانال رسمی تلگرام</a>','کانال رسمی ت
 NAMES=json.loads(json.dumps({k:n for k,n in re.findall(r"\['(\w+)','([^']+)','\w*','\w*'",js[js.index('const GROUPS='):js.index('const PRICES=')]) if k in SLUG}));assert set(SLUG)==set(NAMES),set(SLUG)^set(NAMES)
 fa=lambda s:re.sub(r'\d',lambda m:'۰۱۲۳۴۵۶۷۸۹'[int(m.group())],str(s)).replace(',','٬').replace('.','٫')
 SHORT=dict(re.findall(r"\n (\w+):'([^']+)'",js[js.index('const SHORT='):js.index('const ABOUT=')]))
-ORG={'@type':['Organization','LocalBusiness'],'@id':HOST+'/#org','name':'آهن استیل درنیکا','alternateName':['آهن درنیکا','Ahan Steel Dornika','ahandornika','آهن دورنیکا'],'url':HOST+'/','logo':HOST+'/logo.png','image':HOST+IMG['z_hall'],'telephone':'+982192001341','address':{'@type':'PostalAddress','streetAddress':'کوی بیمه، خیابان فلسفی، نبش کوچه رستم، پلاک ۹۶','addressLocality':'تهران','addressCountry':'IR'},'geo':{'@type':'GeoCoordinates','latitude':35.7058858,'longitude':51.3172257},'hasMap':'https://maps.google.com/maps?cid=2924923186450942977','openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Saturday','Sunday','Monday','Tuesday','Wednesday'],'opens':'09:00','closes':'17:00'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Thursday','opens':'09:00','closes':'13:00'}],'sameAs':['https://t.me/ahandornikaa','https://www.instagram.com/ahandornika/']}
+ORG={'@type':['Organization','LocalBusiness'],'@id':HOST+'/#org','name':'آهن استیل درنیکا','alternateName':['آهن درنیکا','Ahan Steel Dornika','ahandornika','آهن دورنیکا'],'url':HOST+'/','logo':HOST+'/logo.png','image':HOST+IMG['z_hall'].replace('.webp','.jpg'),'telephone':'+982192001341','address':{'@type':'PostalAddress','streetAddress':'کوی بیمه، خیابان فلسفی، نبش کوچه رستم، پلاک ۹۶','addressLocality':'تهران','addressCountry':'IR'},'geo':{'@type':'GeoCoordinates','latitude':35.7058858,'longitude':51.3172257},'hasMap':'https://maps.google.com/maps?cid=2924923186450942977','openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Saturday','Sunday','Monday','Tuesday','Wednesday'],'opens':'09:00','closes':'17:00'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Thursday','opens':'09:00','closes':'13:00'}],'sameAs':['https://t.me/ahandornikaa','https://www.instagram.com/ahandornika/']}
 def page(url,pid,title,desc,main,crumbs=(),img=None,extra=()):
     g=[ORG,{'@type':'WebSite','@id':HOST+'/#site','url':HOST+'/','name':'آهن استیل درنیکا','inLanguage':'fa','publisher':{'@id':HOST+'/#org'}}]
     if crumbs: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':HOST+u} for i,(n,u) in enumerate([('صفحه اصلی','/'),*crumbs])]})
-    g+=list(extra);e=html.escape;im=HOST+(img or IMG['z_hall'])
+    g+=list(extra);e=html.escape;im=HOST+(img or IMG['z_hall']).replace('.webp','.jpg')
     s=f'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -85,6 +93,7 @@ def page(url,pid,title,desc,main,crumbs=(),img=None,extra=()):
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="آهن استیل درنیکا">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{HOST}{url}"><meta property="og:image" content="{im}">
 <link rel="icon" href="/favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="/logo.png">
+<link rel="preload" href="/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/app.css?v={CV}">
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script>
 </head>
@@ -113,7 +122,7 @@ for k,s in SLUG.items():
         if x not in fac and len(x)<45: fac.append(x)
     d=f'قیمت {n} امروز در آهن استیل درنیکا'+(f'؛ {fa(c)} محصول به تفکیک سایز و کارخانه، شامل {"، ".join(fac[:3])}.' if c and fac else '؛ استعلام قیمت روز و ثبت سفارش.')+(' محاسبه وزن، قیمت با ارزش افزوده و خروجی اکسل.' if c else ' '+SHORT.get(k,'').split('. ')[0].rstrip('.')+'.')
     im=re.search(rf"\['{k}','[^']+','(\w*)'",js).group(1)
-    add(f'/{s}/',k,f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا',d,sect['product']+FQ(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im))
+    add(f'/{s}/',k,f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا',d,sect['product']+FQ(k)+RL(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im),FQL(k))
 # --- پیش‌ساخت محتوا با مرورگر ---
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(*a):pass
@@ -133,8 +142,9 @@ with sync_playwright() as p:
         g.evaluate("([s,w])=>{document.documentElement.innerHTML=`<body style='margin:0;background:#fff;display:grid;place-items:center;height:${w}px'><img style='width:${w*.9}px' src='${s}'></body>`}",[lg,w]);g.wait_for_timeout(300);g.screenshot(path='out/'+f)
     b.close()
 # --- نقشه سایت و فایل‌های جانبی ---
-day=datetime.date.today().isoformat()
-open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{day}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
+day=datetime.date.today().isoformat();FIX='2026-12-28'  # تاریخ آخرین تغییر صفحه‌های ثابت
+open('out/build.txt','w').write(hashlib.md5(json.dumps(P,sort_keys=True).encode()).hexdigest()+JV+CV+'\n')
+open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{FIX if u.startswith(('/rahnama/','/about/','/contact/','/weight/')) else day}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
 open('out/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\n')
 nf='<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>صفحه یافت نشد | آهن استیل درنیکا</title><link rel="stylesheet" href="/assets/app.css"></head><body><div class="w" style="text-align:center;padding-block:90px"><img src="%s" alt="آهن استیل درنیکا" style="margin:0 auto 34px;width:240px"><h1>صفحه موردنظر یافت نشد</h1><p style="margin:14px 0 28px;color:var(--soft)">ممکن است نشانی این صفحه تغییر کرده باشد.</p><a class="bt" href="/prices/">مشاهده قیمت محصولات</a></div></body></html>'%lg
 import urllib.parse
