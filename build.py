@@ -65,7 +65,7 @@ css+='''
 '''
 css=re.sub(r',url\("https://cdn[^)]*\) format\("woff2"\)','',css);assert 'cdn.' not in css
 os.makedirs('out/fonts');shutil.copy('src/fonts/Vazirmatn.woff2','out/fonts/')
-css+=open('theme.css',encoding='utf8').read()+open('dark.css',encoding='utf8').read()
+css+=open('theme.css',encoding='utf8').read()+open('dark.css',encoding='utf8').read()+open('post.css',encoding='utf8').read()
 open('out/assets/app.css','w',encoding='utf8').write(css)
 P=json.load(open('src/prices.json',encoding='utf8'));json.dump(P,open('out/prices.json','w',encoding='utf8'),ensure_ascii=False)
 JV,CV=ver(js),ver(css)
@@ -94,7 +94,7 @@ def page(url,pid,title,desc,main,crumbs=(),img=None,extra=()):
 <link rel="canonical" href="{HOST}{url}">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="آهن استیل درنیکا">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{HOST}{url}"><meta property="og:image" content="{im}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{HOST}{url}"><meta property="og:image" content="{im}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" sizes="96x96"><link rel="apple-touch-icon" href="/logo.png">
 <link rel="preload" href="/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/app.css?v={CV}">
@@ -118,7 +118,7 @@ sect['home']=h
 if os.path.exists('film/hero-film.mp4'):
     for f in('hero-film.mp4','hero-film-m.mp4','hero-film.jpg'): shutil.copy('film/'+f,'out/img/'+f)
 n_all=sum(len(g['r']) for c in P['cats'].values() for g in c)
-add('/','home','آهن استیل درنیکا | قیمت روز میلگرد، تیرآهن، ورق، لوله و پروفیل','قیمت روز آهن‌آلات در آهن استیل درنیکا؛ میلگرد، تیرآهن، هاش، ورق، پروفیل، نبشی، ناودانی و لوله به تفکیک سایز و کارخانه، همراه با محاسبه وزن. تلفن ۰۲۱-۹۲۰۰۱۳۴۱',sect['home'])
+add('/','home','آهن استیل درنیکا | قیمت روز میلگرد، تیرآهن، ورق و لوله','قیمت روز آهن‌آلات در آهن استیل درنیکا؛ میلگرد، تیرآهن، هاش، ورق، پروفیل، نبشی، ناودانی و لوله به تفکیک سایز و کارخانه، همراه با محاسبه وزن. تلفن ۰۲۱-۹۲۰۰۱۳۴۱',sect['home'])
 add('/prices/','prices','قیمت آهن امروز | قیمت روز انواع آهن‌آلات و مقاطع فولادی',f'قیمت آهن امروز برای {fa(format(n_all,","))} محصول در {fa(len(SLUG))} دسته؛ میلگرد، تیرآهن، ورق، لوله، پروفیل، نبشی و ناودانی به تفکیک کارخانه، با خروجی اکسل.',sect['prices'],[('قیمت روز محصولات','/prices/')])
 add('/weight/','weight','محاسبه وزن آهن‌آلات | میلگرد، تیرآهن، ورق، لوله و پروفیل','محاسبه آنلاین وزن میلگرد، تیرآهن، هاش، ورق، لوله، پروفیل، نبشی و ناودانی بر اساس ابعاد استاندارد، همراه با تصویر مقطع و وزن کل سفارش.',sect['weight'].replace('</div></div>\n','</div></div>\n'+GUIDE,1) if 0 else sect['weight']+GUIDE,[('محاسبه وزن','/weight/')])
 add('/about/','about','درباره شرکت آهن استیل درنیکا','آشنایی با شرکت آهن استیل درنیکا، تأمین‌کننده میلگرد، تیرآهن، هاش، پروفیل، لوله و انواع ورق سیاه، روغنی، گالوانیزه و استیل در تهران.',sect['about'],[('درباره شرکت','/about/')])
@@ -129,9 +129,17 @@ for k,s in SLUG.items():
     for g in l:
         x=g['n'].replace('⁧','').replace('⁩','').strip()
         if x not in fac and len(x)<45: fac.append(x)
-    d=f'قیمت {n} امروز در آهن استیل درنیکا'+(f'؛ {fa(c)} محصول به تفکیک سایز و کارخانه، شامل {"، ".join(fac[:3])}.' if c and fac else '؛ استعلام قیمت روز و ثبت سفارش.')+(' محاسبه وزن، قیمت با ارزش افزوده و خروجی اکسل.' if c else ' '+SHORT.get(k,'').split('. ')[0].rstrip('.')+'.')
+    if c and fac:
+        a=f'قیمت امروز {n}: {fa(c)} محصول به تفکیک سایز و کارخانه';z='. محاسبه وزن، ارزش افزوده و اکسل. تلفن ۰۲۱-۹۲۰۰۱۳۴۱';m=''
+        for q in range(1,4):
+            t='، '.join(x.removeprefix(n).strip() or x for x in fac[:q])
+            if len(a+'، از جمله '+t+z)<=155: m='، از جمله '+t
+        d=a+m+z
+    else: d=f'استعلام قیمت روز {n} و ثبت سفارش در آهن استیل درنیکا. '+SHORT.get(k,'').split('. ')[0].rstrip('.')+'. تلفن ۰۲۱-۹۲۰۰۱۳۴۱'
+    if len(d)>155: d=d.replace('. تلفن ۰۲۱-۹۲۰۰۱۳۴۱','.')
+    if len(d)>155: d=d[:150].rsplit(' ',1)[0].rstrip('،. ')+'.'
     im=re.search(rf"\['{k}','[^']+','(\w*)'",js).group(1)
-    add(f'/{s}/',k,f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا',d,sect['product']+FQ(k)+RL(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im),FQL(k))
+    add(f'/{s}/',k,(lambda t:t if len(t)<=60 else f'قیمت {n} امروز | آهن استیل درنیکا')(f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا'),d,sect['product']+FQ(k)+RL(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im),FQL(k))
 # --- پیش‌ساخت محتوا با مرورگر ---
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(*a):pass
@@ -154,6 +162,7 @@ with sync_playwright() as p:
 day=datetime.date.today().isoformat();FIX='2026-12-28'  # تاریخ آخرین تغییر صفحه‌های ثابت
 open('out/build.txt','w').write(hashlib.md5(json.dumps(P,sort_keys=True).encode()).hexdigest()+JV+CV+'\n')
 open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{FIX if u.startswith(('/rahnama/','/about/','/contact/','/weight/')) else day}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
+exec(open('llms.py',encoding='utf8').read())
 open('out/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\n')
 nf='<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>صفحه یافت نشد | آهن استیل درنیکا</title><link rel="stylesheet" href="/assets/app.css"></head><body><div class="w" style="text-align:center;padding-block:90px"><img src="%s" alt="آهن استیل درنیکا" style="margin:0 auto 34px;width:240px"><h1>صفحه موردنظر یافت نشد</h1><p style="margin:14px 0 28px;color:var(--soft)">ممکن است نشانی این صفحه تغییر کرده باشد.</p><a class="bt" href="/prices/">مشاهده قیمت محصولات</a></div></body></html>'%lg
 import urllib.parse

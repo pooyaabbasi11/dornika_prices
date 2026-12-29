@@ -29,3 +29,5 @@ dialog{background:#181e27;border:1px solid #2c3541;box-shadow:0 30px 80px rgba(0
 footer{border-top:1px solid #1d242e}.fb{background:var(--bb)!important;box-shadow:0 0 40px rgba(48,146,255,.25)}.fc a:hover{color:#5cb3ff}
 .cb{background:var(--bb);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
 .cd a,#oda a{background:var(--bb)!important;color:#fff}
+
+.bc a{display:inline-flex;align-items:center;min-height:44px}.sw{min-height:44px;display:inline-flex;align-items:center}
