@@ -188,6 +188,8 @@ footer{border-top:1px solid #1d242e}.fb{background:var(--bb)!important;box-shado
 
 .bc a{display:inline-flex;align-items:center;min-height:44px}.sw{min-height:44px;display:inline-flex;align-items:center}
 
+.bc{align-items:center}.bc span{line-height:1.6}
+
 /* سربرگ به سبک پست: فیلم بالا، متن پایین */
 .hero{display:flex;flex-direction:column;min-height:0;background:#0f1319;--fh:min(64vh,580px)}
 .hero .shot{order:-1;position:relative;inset:auto;height:var(--fh);min-height:0}
