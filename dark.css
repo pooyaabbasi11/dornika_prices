@@ -31,3 +31,5 @@ footer{border-top:1px solid #1d242e}.fb{background:var(--bb)!important;box-shado
 .cd a,#oda a{background:var(--bb)!important;color:#fff}
 
 .bc a{display:inline-flex;align-items:center;min-height:44px}.sw{min-height:44px;display:inline-flex;align-items:center}
+
+.bc{align-items:center}.bc span{line-height:1.6}
