@@ -68,6 +68,7 @@
 ## راهنماها
 - [انواع ورق فولادی و کاربرد آن‌ها](https://ahandornika.com/rahnama/anva-varagh-fooladi/)
 - [جدول وزن هاش](https://ahandornika.com/rahnama/jadval-vazn-hash/)
+- [جدول وزن لوله اسپیرال ۱۶ تا ۴۸ اینچ](https://ahandornika.com/rahnama/jadval-vazn-loole-spiral/)
 - [جدول وزن لوله سیاه و مانیسمان](https://ahandornika.com/rahnama/jadval-vazn-loole/)
 - [جدول وزن میلگرد ۸ تا ۴۰](https://ahandornika.com/rahnama/jadval-vazn-milgerd/)
 - [جدول وزن نبشی و ناودانی](https://ahandornika.com/rahnama/jadval-vazn-nabshi-va-navdani/)
