@@ -160,8 +160,9 @@ with sync_playwright() as p:
     b.close()
 # --- نقشه سایت و فایل‌های جانبی ---
 day=datetime.date.today().isoformat();FIX='2026-12-28'  # تاریخ آخرین تغییر صفحه‌های ثابت
+LM=lambda u:DT(u[9:-1]) if u.startswith('/rahnama/') and len(u)>9 else max(DT(a[0]) for a in ART) if u in('/rahnama/','/weight/') else FIX if u in('/about/','/contact/') else day
 open('out/build.txt','w').write(hashlib.md5(json.dumps(P,sort_keys=True).encode()).hexdigest()+JV+CV+'\n')
-open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{FIX if u.startswith(('/rahnama/','/about/','/contact/','/weight/')) else day}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
+open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{LM(u)}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
 exec(open('llms.py',encoding='utf8').read())
 open('out/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {HOST}/sitemap.xml\n')
 nf='<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>صفحه یافت نشد | آهن استیل درنیکا</title><link rel="stylesheet" href="/assets/app.css"></head><body><div class="w" style="text-align:center;padding-block:90px"><img src="%s" alt="آهن استیل درنیکا" style="margin:0 auto 34px;width:240px"><h1>صفحه موردنظر یافت نشد</h1><p style="margin:14px 0 28px;color:var(--soft)">ممکن است نشانی این صفحه تغییر کرده باشد.</p><a class="bt" href="/prices/">مشاهده قیمت محصولات</a></div></body></html>'%lg
