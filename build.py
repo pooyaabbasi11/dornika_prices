@@ -125,6 +125,8 @@ add('/prices/','prices','قیمت آهن امروز | قیمت روز انواع
 add('/weight/','weight','محاسبه وزن آهن‌آلات | میلگرد، تیرآهن، ورق، لوله و پروفیل','محاسبه آنلاین وزن میلگرد، تیرآهن، هاش، ورق، لوله، پروفیل، نبشی و ناودانی بر اساس ابعاد استاندارد، همراه با تصویر مقطع و وزن کل سفارش.',sect['weight'].replace('</div></div>\n','</div></div>\n'+GUIDE,1) if 0 else sect['weight']+GUIDE,[('محاسبه وزن','/weight/')])
 add('/about/','about','درباره شرکت آهن استیل درنیکا','آشنایی با شرکت آهن استیل درنیکا، تأمین‌کننده میلگرد، تیرآهن، هاش، پروفیل، لوله و انواع ورق سیاه، روغنی، گالوانیزه و استیل در تهران.',sect['about'],[('درباره شرکت','/about/')])
 add('/contact/','contact','تماس با آهن استیل درنیکا | تلفن، نشانی و ساعات پاسخ‌گویی','تلفن ۰۲۱-۹۲۰۰۱۳۴۱؛ تهران، کوی بیمه، خیابان فلسفی، نبش کوچه رستم، پلاک ۹۶. استعلام قیمت و ثبت سفارش انواع مقاطع فولادی.',sect['contact'],[('ارتباط با ما','/contact/')])
+# عنوان اختصاصی بر اساس جستجوهای واقعی
+TIT=dict(galvpipe='قیمت لوله گالوانیزه امروز | ساختمانی و گلخانه',galvbox='قیمت پروفیل و قوطی گالوانیزه امروز | آهن استیل درنیکا',casing='قیمت لوله جدار چاه امروز | سایز ۶ تا ۱۶ اینچ')
 for k,s in SLUG.items():
     n=NAMES[k];l=P['cats'].get(k) or [];c=sum(len(g['r']) for g in l)
     fac=[]
@@ -142,7 +144,7 @@ for k,s in SLUG.items():
     if len(d)>155: d=d.replace('. تلفن ۰۲۱-۹۲۰۰۱۳۴۱','.')
     if len(d)>155: d=d[:150].rsplit(' ',1)[0].rstrip('،. ')+'.'
     im=re.search(rf"\['{k}','[^']+','(\w*)'",js).group(1)
-    add(f'/{s}/',k,(lambda t:t if len(t)<=60 else f'قیمت {n} امروز | آهن استیل درنیکا')(f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا'),d,sect['product']+FQ(k)+RL(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im),FQL(k))
+    add(f'/{s}/',k,TIT.get(k) or (lambda t:t if len(t)<=60 else f'قیمت {n} امروز | آهن استیل درنیکا')(f'قیمت {n} امروز | لیست قیمت روز آهن استیل درنیکا'),d,sect['product']+FQ(k)+RL(k),[('قیمت روز محصولات','/prices/'),('قیمت '+n,f'/{s}/')],IMG.get('w_'+im),FQL(k))
 # --- پیش‌ساخت محتوا با مرورگر ---
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(*a):pass
@@ -162,8 +164,19 @@ with sync_playwright() as p:
         g.evaluate("([s,w])=>{document.documentElement.innerHTML=`<body style='margin:0;background:#fff;display:grid;place-items:center;height:${w}px'><img style='width:${w*.9}px' src='${s}'></body>`}",[lg,w]);g.wait_for_timeout(300);g.screenshot(path='out/'+f)
     b.close()
 # --- نقشه سایت و فایل‌های جانبی ---
-day=datetime.date.today().isoformat();FIX='2026-12-28'  # تاریخ آخرین تغییر صفحه‌های ثابت
-LM=lambda u:DT(u[9:-1]) if u.startswith('/rahnama/') and len(u)>9 else max(DT(a[0]) for a in ART) if u in('/rahnama/','/weight/') else FIX if u in('/about/','/contact/') else day
+day=os.environ.get('DAY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3.5))).date().isoformat();FIX='2026-12-28'  # تاریخ آخرین تغییر صفحه‌های ثابت
+# تاریخ آخرین تغییر واقعی هر صفحه در lastmod.json نگهداری می‌شود: فقط با تغییر قیمت یا متن جلو می‌رود (این فایل باید همراه سورس کامیت شود)
+LF='lastmod.json';LD=json.load(open(LF,encoding='utf8')) if os.path.exists(LF) else {}
+_rows=lambda k:[[g['n'],g['r']] for g in P['cats'].get(k) or []]
+_abt=js[js.index('const ABOUT='):js.index('const IMG=')]
+_ab=lambda k:(re.search(rf"\n {k}:\[(.*?)\](?=,\n|\n)",_abt,re.S) or [''])[0]
+_src={f'/{s_}/':[_rows(k),FQ(k),SHORT.get(k,''),_ab(k)] for k,s_ in SLUG.items()}
+_src.update({f'/rahnama/{x[0]}/':[x[1],x[3]] for x in ART});_src['/']=_src['/prices/']=[_rows(k) for k in SLUG]
+for u_,c_ in _src.items():
+    h_=hashlib.md5(json.dumps(c_,ensure_ascii=False).encode()).hexdigest()[:12]
+    if LD.get(u_,[''])[0]!=h_: LD[u_]=[h_,day]
+LD={u_:LD[u_] for u_ in sorted(LD) if u_ in _src};json.dump(LD,open(LF,'w',encoding='utf8'),indent=0)
+LM=lambda u:LD[u][1] if u in LD else max(DT(a[0]) for a in ART) if u in('/rahnama/','/weight/') else FIX
 open('out/build.txt','w').write(hashlib.md5(json.dumps(P,sort_keys=True).encode()).hexdigest()+JV+CV+'\n')
 open('out/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{HOST}{u}</loc><lastmod>{LM(u)}</lastmod></url>\n' for u in PAGES)+'</urlset>\n')
 exec(open('llms.py',encoding='utf8').read())
