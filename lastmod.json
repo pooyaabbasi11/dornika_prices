@@ -12,8 +12,8 @@
 "2026-12-29"
 ],
 "/kalaf/": [
-"390a6c25e3b1",
-"2026-12-29"
+"211593943cb5",
+"2027-01-02"
 ],
 "/khamoot/": [
 "16adcdca7abb",
@@ -36,16 +36,16 @@
 "2027-01-01"
 ],
 "/loole-jedar-chah/": [
-"8cf781c38ca5",
-"2027-01-01"
+"8317b6749d7a",
+"2027-01-02"
 ],
 "/loole-manisman/": [
 "9a5b63a48d88",
 "2026-12-31"
 ],
 "/loole-mobli/": [
-"e3159209ac82",
-"2026-12-29"
+"8e3db12465c1",
+"2027-01-02"
 ],
 "/loole-sanati/": [
 "d8cf24c59276",
@@ -144,16 +144,20 @@
 "2026-12-31"
 ],
 "/rahnama/jadval-vazn-milgerd/": [
-"ba54eaed719b",
-"2026-12-27"
+"3605163eae4c",
+"2027-01-02"
 ],
 "/rahnama/jadval-vazn-nabshi-va-navdani/": [
-"3a0f0024c3b5",
-"2026-12-27"
+"802b056c7f02",
+"2027-01-02"
 ],
 "/rahnama/jadval-vazn-profil/": [
 "e0a92bb2339f",
 "2027-01-01"
+],
+"/rahnama/jadval-vazn-separi/": [
+"20ec0f8fabbe",
+"2027-01-02"
 ],
 "/rahnama/jadval-vazn-sim-maftool/": [
 "f4470d2b14f1",
@@ -195,6 +199,10 @@
 "32faa8c6307f",
 "2026-12-31"
 ],
+"/rahnama/rahnamaye-loole-jedar-chah/": [
+"9f3ae9e3a97d",
+"2027-01-02"
+],
 "/rahnama/tabdil-inch-be-mil-loole/": [
 "6a5c0c676eca",
 "2026-12-29"
@@ -202,6 +210,10 @@
 "/rahnama/tafavot-hash-sabok-va-sangin/": [
 "c62d615d7ebd",
 "2026-12-27"
+],
+"/rahnama/tafavot-kalaf-va-shakhe/": [
+"a6f74b2ed2bc",
+"2027-01-02"
 ],
 "/rahnama/tafavot-loole-manisman-va-darzdar/": [
 "dbf21a53b483",
@@ -228,8 +240,8 @@
 "2027-01-01"
 ],
 "/rahnama/vazn-khamoot/": [
-"1dba632e9afc",
-"2026-12-29"
+"d02b19cd706b",
+"2027-01-02"
 ],
 "/rahnama/vazn-profil-z/": [
 "8cff6d7af5cd",
@@ -240,8 +252,8 @@
 "2026-12-29"
 ],
 "/separi/": [
-"21f5c50d43e1",
-"2026-12-29"
+"82a746c5c80e",
+"2027-01-02"
 ],
 "/shemsh/": [
 "8e75c670322e",
